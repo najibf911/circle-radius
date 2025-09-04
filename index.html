@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Circle</title>
+
+    <!-- tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-[url(./background.svg)] bg-cover">
+    <section class="h-[100vh] flex items-center content-center justify-center">
+      <div
+        class="container flex-col justify-items-center content-center size-4/5 bg-[#ffffff6c] backdrop-blur-md rounded-2xl shadow-black shadow-md border-black"
+      >
+        <h1 class="text-3xl font-bold text-center my-4">Luas Lingkaran</h1>
+        <hr class="w-2/3 border-solid border-black" />
+        <p class="text-center my-4">
+          Calculating the area of a circle using JavaScript
+        </p>
+
+        <!-- form input -->
+        <div class="w-4/5 flex flex-col">
+          <label for="radius-number" class="mb-2"> Nilai Radius </label>
+          <!-- input start -->
+          <div class="grid grid-cols-4 mb-10 gap-2">
+            <input
+              class="outline col-span-3 outline-black rounded-md p-2"
+              type="number"
+              placeholder="Isikan Nilai...."
+              name="radius"
+              id="radius-number"
+            />
+            <button
+              type="button"
+              class="bg-black p-2 rounded-md text-white hover:bg-[#2c2c2c] hover:scale-105 duration-300 ease-in-out"
+              id="input-radius"
+            >
+              Submit
+            </button>
+          </div>
+          <!-- input end -->
+
+          <!-- hasil start -->
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <h2 class="text-xl font-bold">Hasil</h2>
+              <p id="hasil"></p>
+            </div>
+            <canvas
+              id="gambar-lingkaran"
+              class="w-full h-full col-span-2 border border-black rounded-2xl"
+            ></canvas>
+          </div>
+          <!-- hasil end -->
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      document
+        .getElementById("input-radius")
+        .addEventListener("click", function () {
+          // Ambil nilai radius
+          const radius = parseFloat(
+            document.getElementById("radius-number").value
+          );
+
+          // Validasi input
+          if (isNaN(radius) || radius <= 0) {
+            document.getElementById("hasil").innerText =
+              "Masukkan nilai radius yang valid!";
+            return;
+          }
+
+          // Hitung luas lingkaran
+          const luas = Math.PI * Math.pow(radius, 2);
+
+          // Tampilkan hasil
+          document.getElementById("hasil").innerText = `Luas = ${luas.toFixed(
+            2
+          )}`;
+
+          // Gambar lingkaran di canvas
+          const canvas = document.getElementById("gambar-lingkaran");
+          const ctx = canvas.getContext("2d");
+
+          // Bersihkan canvas sebelum menggambar ulang
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Tentukan posisi lingkaran di tengah canvas
+          const centerX = canvas.width / 2;
+          const centerY = canvas.height / 2;
+
+          // Skala biar muat dalam canvas
+          const maxRadius = Math.min(canvas.width, canvas.height) / 2 - 10;
+          const scaledRadius = Math.min(radius, maxRadius);
+
+          // Gambar lingkaran
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, scaledRadius, 0, 2 * Math.PI);
+          ctx.strokeStyle = "black";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Isi warna
+          ctx.fillStyle = "rgba(0, 150, 255, 0.3)";
+          ctx.fill();
+        });
+    </script>
+  </body>
+</html>
